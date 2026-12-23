@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Enquiry;
 use App\Models\Quote;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class QuoteTest extends TestCase
@@ -96,6 +97,27 @@ class QuoteTest extends TestCase
         $this->assertSame(['Pool pump'], $titles('search=pump'));
         $this->assertSame(['Oven'], $titles('search=1002'));
         $this->assertCount(3, $titles('search=ada'));
+    }
+
+    public function test_a_longer_list_takes_no_more_queries(): void
+    {
+        $owner = $this->owner();
+        $this->actingAs($owner);
+        $queries = function (): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->getJson('/api/quotes?status=sent')->assertOk();
+
+            return count(DB::getQueryLog());
+        };
+
+        $this->sentFor($owner);
+        $withOne = $queries();
+        foreach (range(1, 9) as $i) {
+            $this->sentFor($owner);
+        }
+
+        $this->assertSame($withOne, $queries());
     }
 
     public function test_a_quote_lasts_until_the_end_of_the_day_where_the_business_is(): void

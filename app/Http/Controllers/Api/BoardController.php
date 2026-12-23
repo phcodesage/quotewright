@@ -35,8 +35,8 @@ class BoardController
             ],
             'lanes' => [
                 'enquiries' => $this->lane(Enquiry::with('customer')->where('status', 'new')->oldest(), EnquiryResource::class),
-                'drafts' => $this->lane(Quote::with('customer')->where('status', 'draft')->latest(), QuoteResource::class),
-                'waiting' => $this->lane($waiting()->with('customer')->orderBy('valid_until'), QuoteResource::class),
+                'drafts' => $this->lane(Quote::with('customer', 'business')->where('status', 'draft')->latest(), QuoteResource::class),
+                'waiting' => $this->lane($waiting()->with('customer', 'business')->orderBy('valid_until'), QuoteResource::class),
                 'to_book' => $this->lane(SiteJob::with('customer', 'quote')->where('status', 'to_book')->oldest(), SiteJobResource::class),
             ],
             'week' => SiteJobResource::collection(

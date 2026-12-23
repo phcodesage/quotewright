@@ -29,7 +29,7 @@ class CustomerController
 
     public function show(Customer $customer)
     {
-        return new CustomerResource($customer->load(['quotes' => fn ($q) => $q->latest('number')])->loadCount('quotes'));
+        return new CustomerResource($customer->load(['quotes' => fn ($q) => $q->with('business')->latest('number')])->loadCount('quotes'));
     }
 
     public function update(Request $request, Customer $customer)

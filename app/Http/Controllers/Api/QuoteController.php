@@ -22,7 +22,7 @@ class QuoteController
         $today = $request->user()->business->today()->toDateString();
 
         return QuoteResource::collection(
-            Quote::with('customer')
+            Quote::with('customer', 'business')
                 ->when($filters['status'] ?? null, fn ($q, $status) => $q->withDisplayStatus($status, $today))
                 ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                     ->where('title', 'like', "%{$search}%")
