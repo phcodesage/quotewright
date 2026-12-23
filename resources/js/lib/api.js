@@ -37,6 +37,9 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
         if (response.status === 401 || response.status === 419) {
             window.dispatchEvent(new Event('signed-out'));
         }
+        if (response.status === 429) {
+            throw new ApiError(429, { message: 'Too many tries. Wait a minute, then try again.' });
+        }
         throw new ApiError(response.status, json);
     }
 

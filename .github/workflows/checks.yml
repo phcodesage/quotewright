@@ -56,6 +56,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Take a call, quote it, accept it and finish the job, on a computer and a phone
-        run: node tests/browser/flow.mjs http://localhost:10000
+        run: |
+          docker exec app php artisan cache:clear # reset the limit of ten new demos a minute
+          node tests/browser/flow.mjs http://localhost:10000
       - if: failure()
         run: docker logs app
