@@ -25,6 +25,6 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/app.ini
 RUN chmod +x docker/start.sh && rm -f database/*.sqlite && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
 
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr DB_CONNECTION=sqlite \
-    SESSION_DRIVER=database CACHE_STORE=database QUEUE_CONNECTION=sync PORT=10000
+    SESSION_DRIVER=database CACHE_STORE=file QUEUE_CONNECTION=sync PORT=10000
 EXPOSE 10000
 CMD ["docker/start.sh"]

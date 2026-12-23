@@ -47,5 +47,7 @@ jobs:
           token=$(awk '/XSRF-TOKEN/ {print $7}' jar | sed 's/%3D/=/g')
           curl -fsS -b jar -c jar -H "X-XSRF-TOKEN: $token" -H 'Accept: application/json' -X POST http://localhost:10000/api/demo
           curl -fsS -b jar -H 'Accept: application/json' http://localhost:10000/api/board | grep -q '"to_book"'
+      - name: Eight visitors open a demo at once
+        run: node tests/browser/burst.mjs http://localhost:10000 8
       - if: failure()
         run: docker logs app
