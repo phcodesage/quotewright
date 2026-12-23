@@ -41,7 +41,7 @@ jobs:
       - run: docker build -t quotewright .
       - name: Start it the way Render does and use it
         run: |
-          docker run -d --name app --memory 512m -p 10000:10000 -e APP_KEY="$(openssl rand -base64 32)" quotewright
+          docker run -d --name app --cap-drop ALL --memory 512m -p 10000:10000 -e APP_KEY="$(openssl rand -base64 32)" quotewright
           curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://localhost:10000/up > /dev/null
           curl -fsS -c jar http://localhost:10000/ | grep -q '<div id="app">'
           token=$(awk '/XSRF-TOKEN/ {print $7}' jar | sed 's/%3D/=/g')

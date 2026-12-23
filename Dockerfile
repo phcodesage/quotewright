@@ -17,6 +17,9 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts
 
 # 3. What runs: PHP and the web server in one process
 FROM dunglas/frankenphp:1-php8.4-alpine
+# The image lets this program use ports below 1024. Hosts that don't allow that,
+# like Render, then refuse to run it at all. We use port 10000, so take it off.
+RUN setcap -r "$(command -v frankenphp)"
 WORKDIR /app
 COPY --from=packages /app ./
 COPY --from=assets /app/public/build ./public/build

@@ -5,6 +5,7 @@ These came up while this sample app was being built and tested in December 2026.
 | What went wrong | Before | After |
 | --- | --- | --- |
 | Several people opening a demo at once | 3 to 6 of 10 got a 500 error | All 10 work |
+| First deploy on Render | The app built but never started | Starts |
 | First click in new Chrome | The page went blank | Works |
 | List of sent quotes | 27 queries | 8 queries |
 | Customer list, 24,000 quotes in the database | 114 ms | 4 ms |
@@ -25,6 +26,14 @@ These came up while this sample app was being built and tested in December 2026.
 **Fix:** the effect returns nothing. If any screen ever fails to draw, the app now says so and links back to the board.
 
 **Stays fixed:** `tests/browser/flow.mjs` clicks through a whole job in Chrome.
+
+## Built on Render, but never started
+
+**Cause:** the FrankenPHP image marks its program as allowed to use ports below 1024. Render doesn't give containers that permission, and Linux won't run a program that asks for one it can't have. The log said "Operation not permitted". Docker on the development machine and on GitHub does allow it, so every check had passed.
+
+**Fix:** the app uses port 10000 and never needed the permission, so the Dockerfile takes it off.
+
+**Stays fixed:** the container check on GitHub now runs with every extra permission removed.
 
 ## One extra query for every sent quote
 
