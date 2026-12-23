@@ -36,7 +36,6 @@ class DemoWorkspace
             $user = $business->hasMany(User::class)->create([
                 'name' => 'Demo user',
                 'email' => 'demo-'.Str::lower(Str::random(20)).'@quotewright.example',
-                'password' => Str::random(40),
             ]);
 
             $this->fill($business->refresh());

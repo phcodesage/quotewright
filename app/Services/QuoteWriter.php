@@ -6,6 +6,7 @@ use App\Enums\EnquiryStatus;
 use App\Models\Business;
 use App\Models\Enquiry;
 use App\Models\Quote;
+use App\Models\QuoteLine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -60,18 +61,18 @@ class QuoteWriter
     {
         $quote->lines()->delete();
 
-        foreach (array_values($lines) as $position => $line) {
-            $quote->lines()->create([
-                'position' => $position,
-                'description' => $line['description'],
-                'quantity_hundredths' => $line['quantity_hundredths'],
-                'unit' => $line['unit'],
-                'unit_price_cents' => $line['unit_price_cents'],
-                'is_optional' => $line['is_optional'] ?? false,
-                // Extras start switched off: the customer adds them.
-                'is_selected' => ! ($line['is_optional'] ?? false),
-            ]);
-        }
+        // One insert for the lot, however many lines there are.
+        QuoteLine::insert(array_map(fn (array $line, int $position) => [
+            'quote_id' => $quote->id,
+            'position' => $position,
+            'description' => $line['description'],
+            'quantity_hundredths' => $line['quantity_hundredths'],
+            'unit' => $line['unit'],
+            'unit_price_cents' => $line['unit_price_cents'],
+            'is_optional' => $line['is_optional'] ?? false,
+            // Extras start switched off: the customer adds them.
+            'is_selected' => ! ($line['is_optional'] ?? false),
+        ], array_values($lines), array_keys(array_values($lines))));
 
         $quote->recalculate();
     }
