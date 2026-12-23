@@ -37,11 +37,11 @@ export default function Jobs() {
                                 </div>
                             </div>
                             {open && <JobForm key={open.id} job={open} done={() => { pick(null); request.reload(); }} close={() => pick(null)} />}
-                            {toBook.length > 0 && (
+                            {toBook.some((job) => job !== open) && (
                                 <section className="to-book">
-                                    <h2>To book <span className="count">{toBook.length}</span></h2>
+                                    <h2>To book <span className="count">{toBook.filter((job) => job !== open).length}</span></h2>
                                     <ul>
-                                        {toBook.map((job) => (
+                                        {toBook.filter((job) => job !== open).map((job) => (
                                             <li key={job.id}><button className="slip copy-accepted" onClick={() => pick(job.id)}>
                                                 <Number value={job.quote_number} /><strong>{job.title}</strong><span>{job.customer.name}, {job.customer.suburb}</span>
                                                 <span className="slip-foot"><span>Pick a day</span><b>{money(job.total_cents)}</b></span>

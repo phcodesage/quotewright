@@ -129,6 +129,9 @@ a.slip:hover, button.slip:hover { transform: translateY(-2px); box-shadow: 0 4px
 .slip.small .status { padding: 0; background: none; box-shadow: none; font-size: 0.8125rem; }
 
 /* Lists */
+.requests { display: grid; gap: 16px; }
+.requests .slip.form { gap: 12px; }
+.requests p { max-width: 66ch; }
 .filters { display: grid; gap: 12px; margin-bottom: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--bench-dark); border-radius: 4px; background: transparent; font-weight: 600; cursor: pointer; }

@@ -60,4 +60,16 @@ class WorkspaceTest extends TestCase
         $this->postJson('/api/quotes', $this->quoteInput($quote->customer()->withoutGlobalScopes()->sole()))
             ->assertJsonValidationErrors('customer_id');
     }
+
+    public function test_requests_can_be_taken_down_listed_and_closed(): void
+    {
+        $this->actingAs($this->owner());
+
+        $id = $this->postJson('/api/enquiries', ['customer_name' => 'Ada', 'customer_phone' => '5550 0100', 'title' => 'Shed power', 'source' => 'phone'])
+            ->assertCreated()->json('data.id');
+        $this->getJson('/api/enquiries')->assertJsonCount(1, 'data')->assertJsonPath('data.0.customer.name', 'Ada');
+
+        $this->postJson("/api/enquiries/{$id}/close")->assertOk();
+        $this->getJson('/api/enquiries')->assertJsonCount(0, 'data');
+    }
 }

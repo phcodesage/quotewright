@@ -5,6 +5,7 @@ import { SessionContext } from './lib/session';
 import Board from './screens/Board';
 import Customer from './screens/Customer';
 import Customers from './screens/Customers';
+import Enquiries from './screens/Enquiries';
 import Jobs from './screens/Jobs';
 import NewEnquiry from './screens/NewEnquiry';
 import Quote from './screens/Quote';
@@ -72,6 +73,7 @@ export default function App() {
             <main id="main" tabIndex={-1}>
                 <Routes>
                     <Route path="/" element={<Board />} />
+                    <Route path="/enquiries" element={<Enquiries />} />
                     <Route path="/enquiries/new" element={<NewEnquiry />} />
                     <Route path="/quotes" element={<Quotes />} />
                     <Route path="/quotes/new" element={<QuoteEditor key="new" />} />

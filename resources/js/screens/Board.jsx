@@ -23,7 +23,7 @@ function Lane({ title, lane, empty, all, children }) {
         <section className="lane">
             <h2>{title} <span className="count">{lane.count}</span></h2>
             {lane.items.length ? <ul>{lane.items.map(children)}</ul> : <p className="empty">{empty}</p>}
-            {lane.count > lane.items.length && <Link className="more" to={all}>See all {lane.count}</Link>}
+            {lane.count > 0 && <Link className="more" to={all}>See all{lane.count > lane.items.length && ` ${lane.count}`}<span className="sr"> in {title.toLowerCase()}</span></Link>}
         </section>
     );
 }
@@ -86,7 +86,7 @@ function Sheet({ board }) {
                 </div>
             </div>
             <div className="lanes">
-                <Lane title="To quote" lane={lanes.enquiries} empty="No new requests." all="/enquiries/new">
+                <Lane title="To quote" lane={lanes.enquiries} empty="No new requests." all="/enquiries">
                     {(e) => <Slip key={e.id} to={`/quotes/new?enquiry=${e.id}`} copy="enquiry" title={e.title} customer={e.customer} foot={`${agoText(e.received_at)}, ${e.source}`} />}
                 </Lane>
                 <Lane title="Drafts" lane={lanes.drafts} empty="No drafts." all="/quotes?status=draft">
