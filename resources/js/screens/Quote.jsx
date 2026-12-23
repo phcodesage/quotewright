@@ -83,7 +83,7 @@ function Docket({ quote, reload }) {
                                 <button className="btn" onClick={() => setAsking(false)}>Keep it</button>
                             </div>
                         ) : <button className="btn quiet" onClick={() => setAsking(true)}>Delete draft</button>}
-                        <p className="fine">Marking it as sent opens the customer's page. The demo doesn't send email.</p>
+                        <p className="fine">Once it's marked as sent, you can open the customer's page. The demo doesn't send email.</p>
                     </>
                 )}
                 {quote.status === 'sent' && <p>{untilText(quote.valid_until, business.today)}</p>}

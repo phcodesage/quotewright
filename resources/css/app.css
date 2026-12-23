@@ -102,6 +102,7 @@ a.slip:hover, button.slip:hover { transform: translateY(-2px); box-shadow: 0 4px
 .page > h1, .page .back + h1 { margin-bottom: 20px; }
 .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; }
 .lede { max-width: 62ch; margin-top: 8px; font-size: 1.0625rem; }
+.lede + p { margin-top: 20px; }
 .back { display: inline-block; margin-bottom: 12px; padding: 6px 0; font-weight: 600; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }

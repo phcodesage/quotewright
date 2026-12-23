@@ -12,7 +12,7 @@ It's built with Laravel 13, React 19 and a little jQuery. The business, customer
 - **Jobs:** accepted quotes become jobs. Give each one a day, a time and a crew.
 - **Demo:** each visitor gets their own copy of the sample data, so nobody sees anyone else's changes. Copies older than a day are cleared.
 
-Marking a quote as sent opens the customer's page. The app doesn't send email.
+Once a quote is marked as sent, its customer page can be opened. The app doesn't send email.
 
 ## Run it
 
@@ -37,9 +37,17 @@ Open http://localhost:8000 and choose **Open the demo**.
 php artisan test     # the API, the customer's page, dates and money
 npm test             # the money maths again, in JavaScript
 vendor/bin/pint --test
+
+# with the app running
+node tests/browser/burst.mjs http://localhost:8000    # eight visitors at once
+node tests/browser/flow.mjs http://localhost:8000     # a whole job, on a computer and a phone
 ```
 
-GitHub runs these on every push. It also builds the container, starts it with 512 MB of memory and opens a demo in it.
+The last one needs `npx playwright install chromium` once.
+
+GitHub runs all of these on every push, with the last two against the finished container on 512 MB of memory.
+
+[docs/fixes.md](docs/fixes.md) lists the bugs and slow spots that testing turned up, with the cause, the fix and the numbers before and after.
 
 ## Where things are
 

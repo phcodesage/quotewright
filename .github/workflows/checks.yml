@@ -49,5 +49,13 @@ jobs:
           curl -fsS -b jar -H 'Accept: application/json' http://localhost:10000/api/board | grep -q '"to_book"'
       - name: Eight visitors open a demo at once
         run: node tests/browser/burst.mjs http://localhost:10000 8
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Take a call, quote it, accept it and finish the job, on a computer and a phone
+        run: node tests/browser/flow.mjs http://localhost:10000
       - if: failure()
         run: docker logs app
