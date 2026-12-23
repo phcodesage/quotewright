@@ -36,7 +36,7 @@
         <article class="docket copy-{{ $status }}">
             <header>
                 <div>
-                    <p class="docket-from">{{ $quote->business->name }}, {{ $quote->business->phone }}</p>
+                    <p class="docket-from">{{ $quote->business->name }}, <span>{{ $quote->business->phone }}</span></p>
                     <h1>{{ $quote->title }}</h1>
                 </div>
                 <span class="stamp"><span class="sr">Quote </span>{{ $quote->number }}</span>

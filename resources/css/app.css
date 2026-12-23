@@ -156,6 +156,7 @@ a.slip:hover, button.slip:hover { transform: translateY(-2px); box-shadow: 0 4px
 .docket header { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--carbon); }
 .docket header .stamp { font-size: 1.75rem; line-height: 1.1; }
 .docket-from { margin-bottom: 4px; font-weight: 600; }
+.docket-from span { white-space: nowrap; }
 .docket-facts { display: flex; flex-wrap: wrap; gap: 12px 36px; padding: 16px 0; }
 dt { color: var(--ink-soft); font-size: 0.875rem; }
 .copy-sent dt, .copy-accepted dt, .copy-declined dt { color: var(--ink); }
@@ -266,7 +267,11 @@ input.num { text-align: right; }
     .ledger-when { grid-column: 1; }
     .ledger b { grid-column: 2; }
     .docket.copy-draft { box-shadow: 4px 4px 0 var(--yellow), 8px 8px 0 var(--green); }
+    .lines, .lines tbody, .lines tfoot { display: block; }
     .lines thead { display: none; }
+    .lines tfoot { border-top: 2px solid var(--carbon); }
+    .lines tfoot tr { display: flex; justify-content: space-between; align-items: baseline; }
+    .lines tfoot tr:first-child > * { border-top: 0; }
     .lines tbody tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-top: 1px solid var(--rule); }
     .lines tbody td { padding: 0; border: 0; }
     .lines tbody td:nth-child(1) { grid-column: 1; }
