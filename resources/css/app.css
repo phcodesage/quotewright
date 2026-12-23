@@ -221,8 +221,20 @@ input.num { text-align: right; }
 .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 28px; font-style: normal; }
 .contact + h2, .form + h2 { margin: 8px 0 12px; }
 
+/* What it's built with: the printer's line at the foot of a docket */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+#app { flex: 1; display: grid; grid-template-rows: auto 1fr; }
+#app:has(> .welcome) { grid-template-rows: 1fr; }
+#app > .skip { grid-row: 1; }
+.customer-page { flex: 1; width: 100%; }
+.built-with { padding: 18px clamp(16px, 3vw, 40px) 22px; border-top: 2px dashed var(--bench-dark); font-size: 0.875rem; }
+.built-with dl { display: flex; flex-wrap: wrap; gap: 8px 36px; max-width: 1360px; margin: 0 auto; }
+.built-with div { display: flex; gap: 8px; }
+.built-with dd { font-weight: 500; }
+.built-with a { color: inherit; text-underline-offset: 3px; }
+
 /* Welcome */
-.welcome { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(32px, 6vw, 96px); max-width: 1200px; min-height: 100vh; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px); }
+.welcome { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(32px, 6vw, 96px); width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px); }
 .welcome-words { display: grid; justify-items: start; gap: 18px; }
 .welcome h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); font-stretch: 70%; font-weight: 800; }
 .welcome-words > p { max-width: 52ch; }
@@ -258,7 +270,11 @@ input.num { text-align: right; }
     .bar { min-height: 52px; }
     .tabs { position: fixed; inset: auto 0 0; z-index: 5; height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--ink); }
     .tabs a { flex: 1; justify-content: center; padding: 0; }
-    .page { padding-top: 20px; padding-bottom: 104px; }
+    .page { padding-top: 20px; padding-bottom: 40px; }
+    .built-with { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .customer .built-with, #app:has(> .welcome) ~ .built-with { padding-bottom: 24px; }
+    .built-with dl { display: grid; }
+    .built-with dt { min-width: 84px; }
     .lanes { grid-template-columns: 1fr; }
     .head .actions { width: 100%; }
     .head .actions .btn { flex: 1; }
@@ -286,7 +302,7 @@ input.num { text-align: right; }
     .edit-line { grid-template-columns: 1fr 1fr 1.3fr; }
     .edit-line > :first-child { grid-column: 1 / -1; }
     .editor-foot .btn { width: 100%; }
-    .welcome { grid-template-columns: 1fr; min-height: 0; padding-top: 28px; }
+    .welcome { grid-template-columns: 1fr; padding-top: 28px; }
     .copies { min-height: 330px; }
     .copies .slip { top: calc(var(--i) * 78px); min-height: 150px; }
 }

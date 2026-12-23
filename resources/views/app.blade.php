@@ -13,5 +13,6 @@
 <body>
     <div id="app"></div>
     <noscript>Quotewright needs JavaScript to run.</noscript>
+    @include('parts.built-with')
 </body>
 </html>

@@ -15,9 +15,9 @@ These came up while this sample app was being built and tested in December 2026.
 
 **Cause:** Laravel's rate limiter kept its counter in the database. It reads the counter and then writes it in one transaction. SQLite only asks for the write lock at the write, and if someone else has it by then, SQLite refuses straight away instead of waiting.
 
-**Fix:** the counter lives in a file now. On PHP 8.4, transactions also take the lock when they start, so they wait their turn. PHP 8.3 ignores that setting.
+**Fix:** the counter lives in a file now. On PHP 8.4, transactions also take the lock when they start, so they wait their turn. PHP 8.3 ignores that setting, so taking a call, which looks the customer up first, now does that before its transaction starts.
 
-**Stays fixed:** `tests/browser/burst.mjs` opens eight demos at once on every push.
+**Stays fixed:** `tests/browser/burst.mjs` opens eight demos at once, then takes calls in all of them, on every push.
 
 ## Blank page after the first click
 

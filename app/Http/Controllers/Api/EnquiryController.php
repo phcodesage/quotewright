@@ -30,11 +30,13 @@ class EnquiryController
             'source' => ['required', 'in:phone,website,referral'],
         ], ['customer_name.required' => 'Enter a name.', 'title.required' => 'Say what they need.']);
 
-        $enquiry = DB::transaction(function () use ($data) {
-            $customer = Customer::firstOrCreate(
-                ['name' => $data['customer_name'], 'phone' => $data['customer_phone'] ?? null],
-                ['suburb' => $data['suburb'] ?? null],
-            );
+        // Looked up before the transaction, not in it. On PHP 8.3 SQLite refuses a
+        // transaction that reads and then writes while someone else is writing.
+        $known = ['name' => $data['customer_name'], 'phone' => $data['customer_phone'] ?? null];
+        $customer = Customer::where($known)->first();
+
+        $enquiry = DB::transaction(function () use ($data, $known, $customer) {
+            $customer ??= Customer::create([...$known, 'suburb' => $data['suburb'] ?? null]);
 
             return $customer->enquiries()->create([
                 'title' => $data['title'],

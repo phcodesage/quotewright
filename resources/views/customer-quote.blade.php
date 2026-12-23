@@ -85,5 +85,6 @@
     </form>
     <p class="fine">This is a demo. The business, the customer and the prices are made up.</p>
 </main>
+@include('parts.built-with')
 </body>
 </html>

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Business;
 use App\Models\Customer;
+use App\Models\Enquiry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -68,6 +69,11 @@ class WorkspaceTest extends TestCase
         $id = $this->postJson('/api/enquiries', ['customer_name' => 'Ada', 'customer_phone' => '5550 0100', 'title' => 'Shed power', 'source' => 'phone'])
             ->assertCreated()->json('data.id');
         $this->getJson('/api/enquiries')->assertJsonCount(1, 'data')->assertJsonPath('data.0.customer.name', 'Ada');
+
+        $this->postJson('/api/enquiries', ['customer_name' => 'Ada', 'customer_phone' => '5550 0100', 'title' => 'Oven', 'source' => 'phone']);
+        $this->assertSame(1, Customer::count(), 'A caller we already know is not added twice.');
+        $this->getJson('/api/enquiries')->assertJsonCount(2, 'data');
+        Enquiry::where('title', 'Oven')->delete();
 
         $this->postJson("/api/enquiries/{$id}/close")->assertOk();
         $this->getJson('/api/enquiries')->assertJsonCount(0, 'data');
