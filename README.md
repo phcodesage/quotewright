@@ -62,12 +62,10 @@ GitHub runs all of these on every push, with the last two against the finished c
 
 ## Put it on Render
 
-`render.yaml` sets up one free web service from the `Dockerfile`.
+1. In the Render dashboard, choose **New**, then **Web Service**.
+2. Connect this repository and choose **Docker** as the language.
+3. Pick the **Free** plan and deploy.
 
-1. In the Render dashboard, choose **New**, then **Blueprint**.
-2. Connect this repository.
-3. Choose **Deploy Blueprint**.
-
-There are no keys to copy. Render makes `APP_KEY`, and the app reads its own address from Render.
+There's nothing to fill in. The app makes its own key when it starts, and reads its own address from Render. If your dashboard offers **Blueprint**, `render.yaml` sets up the same service.
 
 On the free plan the app sleeps after 15 minutes without visitors and takes about a minute to wake. Its database is made fresh each time it starts, so demos don't outlast a restart. That's fine for a demo. For real customers, use a paid plan with Postgres.
