@@ -1,0 +1,17 @@
+[
+    { "name": "adds lines and GST", "gst_basis_points": 1000,
+      "lines": [ { "quantity_hundredths": 300, "unit_price_cents": 28900, "is_selected": true }, { "quantity_hundredths": 300, "unit_price_cents": 16500, "is_selected": true } ],
+      "expected": { "subtotal": 136200, "gst": 13620, "total": 149820 } },
+    { "name": "part hours", "gst_basis_points": 1000,
+      "lines": [ { "quantity_hundredths": 175, "unit_price_cents": 11000, "is_selected": true } ],
+      "expected": { "subtotal": 19250, "gst": 1925, "total": 21175 } },
+    { "name": "leaves out extras that are off", "gst_basis_points": 1000,
+      "lines": [ { "quantity_hundredths": 100, "unit_price_cents": 10000, "is_selected": true }, { "quantity_hundredths": 100, "unit_price_cents": 9999, "is_selected": false } ],
+      "expected": { "subtotal": 10000, "gst": 1000, "total": 11000 } },
+    { "name": "amounts that floats get wrong", "gst_basis_points": 1000,
+      "lines": [ { "quantity_hundredths": 115, "unit_price_cents": 110, "is_selected": true }, { "quantity_hundredths": 107, "unit_price_cents": 1950, "is_selected": true } ],
+      "expected": { "subtotal": 2214, "gst": 221, "total": 2435 } },
+    { "name": "no GST", "gst_basis_points": 0,
+      "lines": [ { "quantity_hundredths": 33, "unit_price_cents": 1000, "is_selected": true } ],
+      "expected": { "subtotal": 330, "gst": 0, "total": 330 } }
+]
