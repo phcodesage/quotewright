@@ -42,7 +42,7 @@ jobs:
       - name: Start it the way Render does and use it
         run: |
           docker run -d --name app --memory 512m -p 10000:10000 -e APP_KEY="$(openssl rand -base64 32)" quotewright
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://localhost:10000/up > /dev/null
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://localhost:10000/up > /dev/null
           curl -fsS -c jar http://localhost:10000/ | grep -q '<div id="app">'
           token=$(awk '/XSRF-TOKEN/ {print $7}' jar | sed 's/%3D/=/g')
           curl -fsS -b jar -c jar -H "X-XSRF-TOKEN: $token" -H 'Accept: application/json' -X POST http://localhost:10000/api/demo

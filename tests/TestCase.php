@@ -11,6 +11,14 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The PHP tests don't need the built scripts and styles.
+        $this->withoutVite();
+    }
+
     protected function owner(string $timezone = 'Australia/Sydney'): User
     {
         $business = Business::create(['name' => 'Test Electrical', 'trade' => 'Electrician', 'timezone' => $timezone])->refresh();
