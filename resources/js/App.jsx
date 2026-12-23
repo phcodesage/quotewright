@@ -38,7 +38,9 @@ export default function App() {
         return () => window.removeEventListener('signed-out', signedOut);
     }, []);
 
-    useEffect(() => window.scrollTo(0, 0), [pathname]);
+    // The braces matter. New versions of Chrome return a promise from scrollTo,
+    // and React would try to call whatever an effect returns.
+    useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
     const start = useCallback(async () => {
         const { data } = await send('POST', 'demo');
