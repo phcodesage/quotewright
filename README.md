@@ -1,0 +1,65 @@
+# Quotewright
+
+A sample app for a small trade business: take a call, write the quote, let the customer accept it on their own page, and book the job.
+
+It's built with Laravel 13, React 19 and a little jQuery. The business, customers and prices are made up.
+
+## What it does
+
+- **Board:** requests to quote, drafts, quotes with customers, jobs to book, and the week ahead.
+- **Quotes:** line items, optional extras, GST and a total that updates as you type.
+- **The customer's page:** a private link where they tick the extras they want, then accept or decline. No sign-in.
+- **Jobs:** accepted quotes become jobs. Give each one a day, a time and a crew.
+- **Demo:** each visitor gets their own copy of the sample data, so nobody sees anyone else's changes. Copies older than a day are cleared.
+
+Marking a quote as sent opens the customer's page. The app doesn't send email.
+
+## Run it
+
+You need PHP 8.3 or newer with SQLite, Composer, and Node 22.
+
+```sh
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
+
+Open http://localhost:8000 and choose **Open the demo**.
+
+## Check it
+
+```sh
+php artisan test     # the API, the customer's page, dates and money
+npm test             # the money maths again, in JavaScript
+vendor/bin/pint --test
+```
+
+GitHub runs these on every push. It also builds the container, starts it with 512 MB of memory and opens a demo in it.
+
+## Where things are
+
+| Part | Place |
+| --- | --- |
+| API routes | `routes/api.php` |
+| Saving quotes, customer answers, demo data | `app/Services` |
+| Money, in whole cents | `app/Support/QuoteTotals.php` and `resources/js/lib/money.js`, tested against the same cases |
+| Keeping businesses apart | `app/Models/Concerns/BelongsToBusiness.php` |
+| React screens | `resources/js/screens` |
+| Customer's page (Blade and jQuery) | `resources/views/customer-quote.blade.php`, `resources/js/customer-quote.js` |
+
+## Put it on Render
+
+`render.yaml` sets up one free web service from the `Dockerfile`.
+
+1. In the Render dashboard, choose **New**, then **Blueprint**.
+2. Connect this repository.
+3. Choose **Deploy Blueprint**.
+
+There are no keys to copy. Render makes `APP_KEY`, and the app reads its own address from Render.
+
+On the free plan the app sleeps after 15 minutes without visitors and takes about a minute to wake. Its database is made fresh each time it starts, so demos don't outlast a restart. That's fine for a demo. For real customers, use a paid plan with Postgres.

@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  laravel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/pint --test
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  react:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t quotewright .
+      - name: Start it the way Render does and use it
+        run: |
+          docker run -d --name app --memory 512m -p 10000:10000 -e APP_KEY="$(openssl rand -base64 32)" quotewright
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://localhost:10000/up > /dev/null
+          curl -fsS -c jar http://localhost:10000/ | grep -q '<div id="app">'
+          token=$(awk '/XSRF-TOKEN/ {print $7}' jar | sed 's/%3D/=/g')
+          curl -fsS -b jar -c jar -H "X-XSRF-TOKEN: $token" -H 'Accept: application/json' -X POST http://localhost:10000/api/demo
+          curl -fsS -b jar -H 'Accept: application/json' http://localhost:10000/api/board | grep -q '"to_book"'
+      - if: failure()
+        run: docker logs app
